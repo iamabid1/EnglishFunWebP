@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Writing Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F0F4F8;
+            color: #374151;
+        }
+        .tab-button {
+            transition: all 0.3s ease-in-out;
+            border-bottom-color: transparent;
+        }
+        .tab-active {
+            border-bottom-color: #10B981;
+            color: #10B981;
+            font-weight: 600;
+        }
+        .accordion-item {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .accordion-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+        .accordion-header-icon {
+            transition: transform 0.3s ease-in-out;
+        }
+        .accordion-item.open .accordion-header-icon {
+            transform: rotate(180deg);
+        }
+        .accordion-content {
+            display: none;
+            overflow: hidden;
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+        .accordion-item.open .accordion-content {
+            display: block;
+        }
+        .content-section {
+            display: none;
+            animation: slideInFromTop 0.5s ease-in-out forwards;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .prose-custom p {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        .prose-custom strong {
+            font-weight: 600;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideInFromTop {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+    <!-- Chosen Palette: Coastal Calm (#F0F4F8, #374151, #10B981) -->
+    <!-- Application Structure Plan: The application uses a multi-layered structure to improve user experience. The top-level is a tabbed navigation for broad categories (English First Paper, English Second Paper), allowing users to quickly switch contexts. The secondary level uses a dynamic accordion system, where each topic is a collapsible item. This architecture was chosen to prevent a long, intimidating page of text. Instead, it lets users explore content selectively, providing a clean and intuitive interface for studying and referencing the writing samples. -->
+    <!-- Visualization & Content Choices: The primary goal is to present static text in an engaging, interactive manner. The content remains a collection of informative paragraphs and formal writings, so no charts or complex data visualizations are required. The interactive elements are simple UI components like tabs and collapsible accordions, powered by vanilla JavaScript. This approach keeps the page lightweight and fast. CSS transitions and keyframe animations are used to add visual flair, making the process of opening content feel smooth and modern, enhancing user engagement without cluttering the interface. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="text-gray-800">
+
+    <div class="container mx-auto max-w-4xl p-4 sm:p-6 md:p-8">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl sm:text-4xl font-bold text-gray-900">Interactive Writing Guide</h1>
+            <p class="mt-2 text-base sm:text-lg text-gray-600">An organized collection of writing samples for students.</p>
+        </header>
+
+        <nav class="flex border-b-2 border-gray-300 mb-8">
+            <button data-tab="first_paper" class="tab-button text-lg py-3 px-6 border-b-2 border-transparent text-gray-500 hover:text-gray-800 tab-active">📝 English First Paper</button>
+            <button data-tab="second_paper" class="tab-button text-lg py-3 px-6 border-b-2 border-transparent text-gray-500 hover:text-gray-800">📄 English Second Paper</button>
+        </nav>
+
+        <main>
+            <!-- English First Paper Section -->
+            <div id="first_paper" class="content-section active">
+                <p class="mb-6 text-gray-600">This section contains short compositions and dialogues. The language is simple, making the key points easy to remember for your exams. Click on a title to read the full text.</p>
+                <div class="space-y-4">
+                    <div class="accordion-item bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-lg">
+                        <div class="accordion-header flex justify-between items-center p-5 cursor-pointer">
+                            <h3 class="text-xl font-semibold text-gray-800">Dialogue between Abid and Shakir</h3>
+                            <span class="accordion-header-icon text-2xl text-gray-500">▼</span>
+                        </div>
+                        <div class="accordion-content px-5 pb-5 border-t border-gray-200">
+                            <div class="prose-custom text-gray-700 mt-4">
+                                <p><strong>Abid:</strong> Hello, Shakir! How are you?</p>
+                                <p><strong>Shakir:</strong> Hello, Abid. I'm doing well, thanks. What about you?</p>
+                                <p><strong>Abid:</strong> I'm good too. I'm just getting ready for my final exams.</p>
+                                <p><strong>Shakir:</strong> Me too. I'm feeling a bit stressed. There's so much to study.</p>
+                                <p><strong>Abid:</strong> I know. The syllabus is huge. But we have to work hard to get good marks.</p>
+                                <p><strong>Shakir:</strong> You're right. I'm focusing on my weak subjects first.</p>
+                                <p><strong>Abid:</strong> That's a good plan. I'm making a study schedule to cover everything on time.</p>
+                                <p><strong>Shakir:</strong> Can you share your schedule with me? Maybe it will help me too.</p>
+                                <p><strong>Abid:</strong> Of course! I'll send it to you later. Let's meet up and study together sometime.</p>
+                                <p><strong>Shakir:</strong> That's a great idea. We can help each other. Good luck with your studies, Abid!</p>
+                                <p><strong>Abid:</strong> You too, Shakir! See you soon.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-lg">
+                        <div class="accordion-header flex justify-between items-center p-5 cursor-pointer">
+                            <h3 class="text-xl font-semibold text-gray-800">Dialogue between Rahul and Sara</h3>
+                            <span class="accordion-header-icon text-2xl text-gray-500">▼</span>
+                        </div>
+                        <div class="accordion-content px-5 pb-5 border-t border-gray-200">
+                            <div class="prose-custom text-gray-700 mt-4">
+                                <p><strong>Rahul:</strong> Hey Sara! Do you have any plans for the weekend?</p>
+                                <p><strong>Sara:</strong> Hi Rahul! Not really, just planning to relax at home. Why?</p>
+                                <p><strong>Rahul:</strong> I was thinking we could go to the new park by the lake. I heard it's really beautiful.</p>
+                                <p><strong>Sara:</strong> That sounds like a great idea! I'd love to go. What should we bring?</p>
+                                <p><strong>Rahul:</strong> We should bring some snacks and a frisbee. Maybe a mat to sit on. What time do you want to go?</p>
+                                <p><strong>Sara:</strong> How about Saturday morning? The weather will be nice then. We can meet at 10 AM.</p>
+                                <p><strong>Rahul:</strong> Perfect. I'll get the snacks. You bring the mat. It's going to be a lot of fun!</p>
+                                <p><strong>Sara:</strong> Great! I'm looking forward to it. See you on Saturday!</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-lg">
+                        <div class="accordion-header flex justify-between items-center p-5 cursor-pointer">
+                            <h3 class="text-xl font-semibold text-gray-800">Dialogue between Sam and Alex</h3>
+                            <span class="accordion-header-icon text-2xl text-gray-500">▼</span>
+                        </div>
+                        <div class="accordion-content px-5 pb-5 border-t border-gray-200">
+                            <div class="prose-custom text-gray-700 mt-4">
+                                <p><strong>Sam:</strong> Did you see the new movie, "The Time Traveler"?</p>
+                                <p><strong>Alex:</strong> Oh, yes! I saw it last night. What did you think?</p>
+                                <p><strong>Sam:</strong> I thought it was amazing! The story was so interesting and the special effects were incredible.</p>
+                                <p><strong>Alex:</strong> I agree. The ending was a bit confusing, but I really enjoyed the journey. It made me think about a lot of things.</p>
+                                <p><strong>Sam:</strong> It was definitely a deep movie. We should go see another one together soon. There's a new comedy coming out next week.</p>
+                                <p><strong>Alex:</strong> Sounds good! I'll check my schedule. Let me know when you're free.</p>
+                                <p><strong>Sam:</strong> Will do! Talk to you soon.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-lg">
+                        <div class="accordion-header flex justify-between items-center p-5 cursor-pointer">
+                            <h3 class="text-xl font-semibold text-gray-800">Importance of Early Rising</h3>
+                            <span class="accordion-header-icon text-2xl text-gray-500">▼</span>
+                        </div>
+                        <div class="accordion-content px-5 pb-5 border-t border-gray-200">
+                           <div class="prose-custom text-gray-700 mt-4">
+                                <p>Rising early is a very good habit. When you wake up early, you have more time to do your work. The morning air is fresh and peaceful, which is good for your health. You can study in the quiet morning and remember things better. Early rising helps you to feel fresh and active all day. It also helps you stay disciplined. A person who wakes up early can finish their tasks on time and be successful in life.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-lg">
+                        <div class="accordion-header flex justify-between items-center p-5 cursor-pointer">
+                            <h3 class="text-xl font-semibold text-gray-800">Importance of Learning Computer</h3>
+                            <span class="accordion-header-icon text-2xl text-gray-500">▼</span>
+                        </div>
+                        <div class="accordion-content px-5 pb-5 border-t border-gray-200">
+                           <div class="prose-custom text-gray-700 mt-4">
+                                <p>Learning how to use a computer is very important today. The world has become digital, and we use computers for almost everything. In offices, schools, and even at home, computers are essential. They help us do work faster and more efficiently. We can use computers to write, research, and communicate with people around the world. Knowing how to use a computer is a key skill for any job, so it is necessary for a successful career.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-lg">
+                        <div class="accordion-header flex justify-between items-center p-5 cursor-pointer">
+                            <h3 class="text-xl font-semibold text-gray-800">Importance of Physical Exercise</h3>
+                            <span class="accordion-header-icon text-2xl text-gray-500">▼</span>
+                        </div>
+                        <div class="accordion-content px-5 pb-5 border-t border-gray-200">
+                            <div class="prose-custom text-gray-700 mt-4">
+                                <p>Physical exercise is very good for our body and mind. It helps us stay fit and strong. When we exercise, our body gets more energy, and we feel less tired. It also helps to prevent many diseases like heart problems and diabetes. Exercise is also good for our mind. It helps reduce stress and makes us feel happy. Doing physical exercise every day is a simple way to live a long and healthy life. </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- English Second Paper Section -->
+            <div id="second_paper" class="content-section">
+                <p class="mb-6 text-gray-600">This section provides examples of grammar, applications, and letters. The language is simple and direct, making it easy to remember the main points and structure for your exams. Click on a title to see the full text.</p>
+                <div class="space-y-4">
+                     <div class="accordion-item bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-lg">
+                        <div class="accordion-header flex justify-between items-center p-5 cursor-pointer">
+                            <h3 class="text-xl font-semibold text-gray-800">Sentence Transformations</h3>
+                            <span class="accordion-header-icon text-2xl text-gray-500">▼</span>
+                        </div>
+                        <div class="accordion-content px-5 pb-5 border-t border-gray-200">
+                            <div class="prose-custom text-gray-700 mt-4">
+                                <h4 class="text-lg font-semibold mb-2">Assertive to Interrogative</h4>
+                                <ul>
+                                    <li>He is a good student. &rarr; Is he a good student?</li>
+                                    <li>You can play the guitar. &rarr; Can't you play the guitar?</li>
+                                </ul>
+
+                                <h4 class="text-lg font-semibold mt-4 mb-2">Assertive to Imperative</h4>
+                                <ul>
+                                    <li>You should open the door. &rarr; Open the door.</li>
+                                    <li>You must not talk in class. &rarr; Don't talk in class.</li>
+                                </ul>
+
+                                <h4 class="text-lg font-semibold mt-4 mb-2">Assertive to Exclamatory</h4>
+                                <ul>
+                                    <li>He is a very good boy. &rarr; What a good boy he is!</li>
+                                    <li>The flower is very beautiful. &rarr; How beautiful the flower is!</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-lg">
+                        <div class="accordion-header flex justify-between items-center p-5 cursor-pointer">
+                            <h3 class="text-xl font-semibold text-gray-800">Our National Flag (Bangladesh)</h3>
+                            <span class="accordion-header-icon text-2xl text-gray-500">▼</span>
+                        </div>
+                        <div class="accordion-content px-5 pb-5 border-t border-gray-200">
+                            <div class="prose-custom text-gray-700 mt-4">
+                                <p>Our national flag is a symbol of our freedom. The red circle in the middle stands for the rising sun and the blood of our brave martyrs. The green field represents the green nature of our land. When we see our flag, we remember the 1971 Liberation War. It shows our pride and our struggle. The flag is a sign of our victory and our new life.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-lg">
+                        <div class="accordion-header flex justify-between items-center p-5 cursor-pointer">
+                            <h3 class="text-xl font-semibold text-gray-800">Moonlit Night</h3>
+                            <span class="accordion-header-icon text-2xl text-gray-500">▼</span>
+                        </div>
+                        <div class="accordion-content px-5 pb-5 border-t border-gray-200">
+                            <div class="prose-custom text-gray-700 mt-4">
+                                <p>A moonlit night is very beautiful. When the moon shines, everyone comes outside. Children and women enjoy the cool breeze. People sit together and share stories. Many families have picnics in the open air. The soft light of the moon makes us feel happy and calm. A moonlit night is a great time to be with family and friends and make good memories.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-lg">
+                        <div class="accordion-header flex justify-between items-center p-5 cursor-pointer">
+                            <h3 class="text-xl font-semibold text-gray-800">Tree Plantation</h3>
+                            <span class="accordion-header-icon text-2xl text-gray-500">▼</span>
+                        </div>
+                        <div class="accordion-content px-5 pb-5 border-t border-gray-200">
+                           <div class="prose-custom text-gray-700 mt-4">
+                                <p>Planting trees is very important for our environment. Trees give us oxygen to breathe and clean the air. We get many useful things from them, like wood for furniture and houses. They also give us fruits and beautiful flowers. Trees prevent the soil from washing away and give homes to birds. We should plant more trees to make our world greener and healthier for all of us.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-lg">
+                        <div class="accordion-header flex justify-between items-center p-5 cursor-pointer">
+                            <h3 class="text-xl font-semibold text-gray-800">Duties Of A Student</h3>
+                            <span class="accordion-header-icon text-2xl text-gray-500">▼</span>
+                        </div>
+                        <div class="accordion-content px-5 pb-5 border-t border-gray-200">
+                            <div class="prose-custom text-gray-700 mt-4">
+                                <p>A student has many duties. The most important one is to study hard and do well in exams. You must listen to your teachers and do your homework on time. A good student always tries to learn new things. You should respect your teachers and be kind to your friends. A student must also be disciplined and follow the rules of the school. These good habits will help you succeed in your studies and in your life.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-lg">
+                        <div class="accordion-header flex justify-between items-center p-5 cursor-pointer">
+                            <h3 class="text-xl font-semibold text-gray-800">Recent Flood In Bangladesh</h3>
+                            <span class="accordion-header-icon text-2xl text-gray-500">▼</span>
+                        </div>
+                        <div class="accordion-content px-5 pb-5 border-t border-gray-200">
+                            <div class="prose-custom text-gray-700 mt-4">
+                               <p>Bangladesh recently faced a terrible flood. The rivers overflowed, and many villages went under water. Thousands of people lost their homes and belongings. Many people died, and others were left without food and clean water. The flood also destroyed crops and roads. This disaster caused a lot of suffering for everyone. It shows we need to be ready to help people and protect them from floods in the future.</p>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="accordion-item bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-lg">
+                        <div class="accordion-header flex justify-between items-center p-5 cursor-pointer">
+                            <h3 class="text-xl font-semibold text-gray-800">Application for a seat in the school</h3>
+                            <span class="accordion-header-icon text-2xl text-gray-500">▼</span>
+                        </div>
+                        <div class="accordion-content px-5 pb-5 border-t border-gray-200">
+                            <div class="prose-custom text-gray-700 mt-4">
+                                <p>To,<br>The Headmaster,<br>[School Name]<br>[School Address]</p>
+                                <p><strong>Subject:</strong> Application for a seat in Class 9.</p>
+                                <p>Dear Sir/Madam,<br>I am a student of Class 9. My family has recently moved to this area. I need a seat in your school to continue my studies. Your school is very good and has a good reputation. I was a good student at my old school. I promise to be a good student here as well. Please give me a seat in your school. I have attached my old school papers with this letter.</p>
+                                <p>Thank you for your consideration.</p>
+                                <p>Yours obediently,<br>[Your Name]<br>[Date]</p>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="accordion-item bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-lg">
+                        <div class="accordion-header flex justify-between items-center p-5 cursor-pointer">
+                            <h3 class="text-xl font-semibold text-gray-800">Application to increase common room facility</h3>
+                            <span class="accordion-header-icon text-2xl text-gray-500">▼</span>
+                        </div>
+                        <div class="accordion-content px-5 pb-5 border-t border-gray-200">
+                            <div class="prose-custom text-gray-700 mt-4">
+                                <p>To,<br>The Headmaster,<br>[School Name]<br>[School Address]</p>
+                                <p><strong>Subject:</strong> Request to increase common room facilities.</p>
+                                <p>Dear Sir/Madam,<br>We, the students of your school, would like to request an increase in our common room facilities. Our common room is small. It needs more furniture like tables and chairs. We also need a computer room for research. We kindly ask you to add more fans and lights to the room. If the common room is better, we can study and relax more easily.</p>
+                                <p>Thank you for your kind consideration.</p>
+                                <p>Yours obediently,<br>The Students of [School Name]<br>[Date]</p>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="accordion-item bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-lg">
+                        <div class="accordion-header flex justify-between items-center p-5 cursor-pointer">
+                            <h3 class="text-xl font-semibold text-gray-800">Application to UNO for fix the damaged roads</h3>
+                            <span class="accordion-header-icon text-2xl text-gray-500">▼</span>
+                        </div>
+                        <div class="accordion-content px-5 pb-5 border-t border-gray-200">
+                            <div class="prose-custom text-gray-700 mt-4">
+                                <p>To,<br>The Upazila Nirbahi Officer (UNO),<br>[Upazila Name], [District Name]</p>
+                                <p><strong>Subject:</strong> Urgent request to repair the damaged roads.</p>
+                                <p>Dear Sir,<br>We are writing to you about the bad condition of the roads in our area. The roads are damaged and have many holes. This causes a lot of problems for everyone. It is hard for people to go to work or for students to go to school. Patients cannot reach hospitals on time. Also, water collects in the holes, which creates mosquitoes and diseases. We kindly ask you to fix the roads quickly to save us from this suffering.</p>
+                                <p>Sincerely,<br>[Your Name]<br>[Address]<br>[Date]</p>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="accordion-item bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-lg">
+                        <div class="accordion-header flex justify-between items-center p-5 cursor-pointer">
+                            <h3 class="text-xl font-semibold text-gray-800">Letter to a friend for summer vacation</h3>
+                            <span class="accordion-header-icon text-2xl text-gray-500">▼</span>
+                        </div>
+                        <div class="accordion-content px-5 pb-5 border-t border-gray-200">
+                            <div class="prose-custom text-gray-700 mt-4">
+                                <p>Dear [Friend's Name],</p>
+                                <p>I hope you are fine. Our school is on summer vacation. I want to invite you to come and stay with my family. We can go on a tour of my area. We will play our favorite games and have a picnic. My family would be very happy to have you. Please try to come and have fun with us.</p>
+                                <p>I'm waiting to hear from you.</p>
+                                <p>Yours sincerely,<br>[Your Name]</p>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="accordion-item bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-lg">
+                        <div class="accordion-header flex justify-between items-center p-5 cursor-pointer">
+                            <h3 class="text-xl font-semibold text-gray-800">Email to a friend on how to improve English</h3>
+                            <span class="accordion-header-icon text-2xl text-gray-500">▼</span>
+                        </div>
+                        <div class="accordion-content px-5 pb-5 border-t border-gray-200">
+                            <div class="prose-custom text-gray-700 mt-4">
+                                <p><strong>Subject:</strong> Learning English is essential!</p>
+                                <p>Hi [Friend's Name],</p>
+                                <p>English is an important language. Many people around the world speak it. You can learn English in many ways. You can watch English movies and TV shows to understand how people talk. Reading books and newspapers will help you learn new words. But the best way is to practice speaking. Try to talk with someone who knows English. These simple tips will help you learn English well.</p>
+                                <p>Best wishes,<br>[Your Name]</p>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="accordion-item bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-lg">
+                        <div class="accordion-header flex justify-between items-center p-5 cursor-pointer">
+                            <h3 class="text-xl font-semibold text-gray-800">Email to little brother for his brilliant success</h3>
+                            <span class="accordion-header-icon text-2xl text-gray-500">▼</span>
+                        </div>
+                        <div class="accordion-content px-5 pb-5 border-t border-gray-200">
+                            <div class="prose-custom text-gray-700 mt-4">
+                                <p><strong>Subject:</strong> Congratulations on your amazing success!</p>
+                                <p>My dear [Brother's Name],</p>
+                                <p>I am very happy to hear about your great result! Getting a GPA 5 is a brilliant success. I am very proud of you. You worked so hard and you deserve this. I hope you celebrate with your friends. Keep up the good work and I know you will do great things.</p>
+                                <p>With lots of love,<br>[Your Name]</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const tabs = document.querySelectorAll('.tab-button');
+            const contentSections = document.querySelectorAll('.content-section');
+            const accordionItems = document.querySelectorAll('.accordion-item');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const target = tab.getAttribute('data-tab');
+                    tabs.forEach(t => t.classList.remove('tab-active'));
+                    tab.classList.add('tab-active');
+
+                    contentSections.forEach(section => {
+                        section.classList.remove('active');
+                        if (section.id === target) {
+                            section.classList.add('active');
+                        }
+                    });
+                });
+            });
+
+            accordionItems.forEach(item => {
+                const header = item.querySelector('.accordion-header');
+                header.addEventListener('click', () => {
+                    const isOpen = item.classList.contains('open');
+                    
+                    if (isOpen) {
+                        item.classList.remove('open');
+                    } else {
+                        item.classList.add('open');
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
